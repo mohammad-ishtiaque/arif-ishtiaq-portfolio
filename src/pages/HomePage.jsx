@@ -147,6 +147,11 @@ export default function HomePage({ onNavigate }) {
                        text-vscode-text text-xs font-mono rounded-sm hover:border-white/35 transition-colors">
             ✉ Contact
           </button>
+          <a href="/Arif_Ishtiaq_Resume.pdf" download="Arif_Ishtiaq_Resume.pdf"
+            className="inline-flex items-center gap-2 px-5 py-2 border border-vscode-pink/50
+                       text-vscode-pink text-xs font-mono rounded-sm no-underline hover:border-vscode-pink transition-colors">
+            ⬇ Download CV
+          </a>
         </div>
 
         {/* Stats */}
