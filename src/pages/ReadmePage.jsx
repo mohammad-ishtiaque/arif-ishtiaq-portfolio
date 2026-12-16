@@ -2,7 +2,7 @@ import { ME } from '../data'
 
 export default function ReadmePage() {
   const stackItems = [
-    ['Languages', ['JavaScript', 'Python', 'C++', 'C']],
+    ['Languages', ['JavaScript', 'TypeScript', 'Python', 'C++', 'C']],
     ['Backend', ['Node js', 'Express js', 'FastAPI', 'Flask', 'PostgreSQL', 'Redis', 'MongoDB']],
     ['Frontend', ['React js', 'Next js', 'Tailwind CSS', 'CSS3', 'HTML']],
     ['AI / ML', ['PyTorch', 'LangChain', 'HuggingFace', 'scikit-learn', 'TensorFlow']],
@@ -59,7 +59,6 @@ export default function ReadmePage() {
         {[
           ['🔭', 'Building', 'scalable backend system with proper AI integrations', 'at WEBLAUD LLC'],
           ['🤖', 'Typescript', 'Node js Express js', 'NLP, LLMs, RAG pipelines, Vector DBs', '', ''],
-          ['⚡', 'Making', 'data stories non-data people get', ''],
           ['✨', 'Always learning, always shipping', '', ''],
         ].map(([icon, pre, bold, post], i) => (
           <li key={i} className="text-[13px] text-vscode-dim leading-[1.8]">

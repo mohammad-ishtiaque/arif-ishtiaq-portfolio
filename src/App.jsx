@@ -31,10 +31,6 @@ function useIsNonDesktop() {
   return val
 }
 
-const COPILOT_MIN = 260
-const COPILOT_MAX = 520
-const COPILOT_DEFAULT = 320
-
 export default function App() {
   const [openTabs, setOpenTabs] = useState(['home'])
   const [active, setActive] = useState('home')
@@ -44,13 +40,8 @@ export default function App() {
   const [toasts, setToasts] = useState([])
   const [sideOpen, setSideOpen] = useState(true)
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [copilotOpen, setCopilotOpen] = useState(false)
-  const [copilotWidth, setCopilotWidth] = useState(COPILOT_DEFAULT)
 
   const isNonDesktop = useIsNonDesktop()
-  const isDragging = useRef(false)
-  const dragStartX = useRef(0)
-  const dragStartW = useRef(0)
 
   useEffect(() => {
     setSideOpen(!isNonDesktop)
@@ -89,22 +80,17 @@ export default function App() {
     })
   }, [])
 
-  const toggleCopilot = useCallback(() => {
-    setCopilotOpen(o => !o)
-  }, [])
-
   useEffect(() => {
     const h = (e) => {
       const mod = e.ctrlKey || e.metaKey
       if (mod && e.key === 'p') { e.preventDefault(); setShowCmd(true) }
       if (mod && e.key === 'b') { e.preventDefault(); setSideOpen(o => !o) }
       if (mod && e.key === '`') { e.preventDefault(); setShowTerm(o => !o) }
-      if (mod && e.shiftKey && e.key === 'C') { e.preventDefault(); toggleCopilot() }
       if (e.key === 'Escape') { setShowCmd(false); setCmdQuery('') }
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [toggleCopilot])
+  }, [])
 
   // ── Global Custom Cursor ─────────────────────────────────────────────────
   useEffect(() => {
@@ -208,46 +194,9 @@ export default function App() {
     }
   }, [isNonDesktop])
 
-  // ── Drag-to-resize ───────────────────────────────────────────────────────
-  const onDragStart = useCallback((e) => {
-    e.preventDefault()
-    isDragging.current = true
-    dragStartX.current = e.clientX
-    dragStartW.current = copilotWidth
-
-    const onMove = (e) => {
-      if (!isDragging.current) return
-      const delta = dragStartX.current - e.clientX
-      const newW = Math.min(COPILOT_MAX, Math.max(COPILOT_MIN, dragStartW.current + delta))
-      setCopilotWidth(newW)
-    }
-    const onUp = () => {
-      isDragging.current = false
-      document.removeEventListener('mousemove', onMove)
-      document.removeEventListener('mouseup', onUp)
-      document.body.style.cursor = ''
-      document.body.style.userSelect = ''
-    }
-
-    document.addEventListener('mousemove', onMove)
-    document.addEventListener('mouseup', onUp)
-    document.body.style.cursor = 'col-resize'
-    document.body.style.userSelect = 'none'
-  }, [copilotWidth])
-
-  // ── Build grid template dynamically based on sideOpen + copilotOpen ──────
+  // ── Build grid template dynamically based on sideOpen ──────
   const gridStyle = (() => {
     const sideCol = sideOpen ? '220px' : '0px'
-    if (copilotOpen) {
-      return {
-        gridTemplateColumns: `48px ${sideCol} 1fr ${copilotWidth}px`,
-        gridTemplateAreas:
-          `'title  title  title  title'
-           'menu   menu   menu   menu'
-           'act    side   editor copilot'
-           'status status status status'`,
-      }
-    }
     return {
       gridTemplateColumns: `48px ${sideCol} 1fr`,
       gridTemplateAreas:
@@ -283,8 +232,6 @@ export default function App() {
             onOpenCmd={() => setShowCmd(true)}
             onNavigate={navigate}
             onToggleSidebar={() => setSideOpen(o => !o)}
-            onToggleCopilot={toggleCopilot}
-            copilotOpen={copilotOpen}
             activeFile={active}
             openTabs={openTabs}
             onCloseTab={closeTab}
@@ -297,16 +244,12 @@ export default function App() {
             onToggleTerm={() => setShowTerm(t => !t)}
             themeId={themeId}
             onThemeChange={handleThemeChange}
-            copilotOpen={copilotOpen}
-            onToggleCopilot={toggleCopilot}
           />
 
           {sideOpen && (
             <Sidebar
               activeFile={active}
               onFileClick={navigate}
-              copilotOpen={copilotOpen}
-              onToggleCopilot={toggleCopilot}
             />
           )}
 
@@ -331,8 +274,6 @@ export default function App() {
             onToggleTerm={() => setShowTerm(t => !t)}
             themeId={themeId}
             onThemeChange={handleThemeChange}
-            copilotOpen={copilotOpen}
-            onToggleCopilot={toggleCopilot}
           />
         </div>
 
@@ -341,11 +282,9 @@ export default function App() {
             query={cmdQuery}
             onQueryChange={setCmdQuery}
             onSelect={(id) => {
-              if (id === 'copilot') { toggleCopilot(); setShowCmd(false); setCmdQuery(''); return }
               navigate(id); setShowCmd(false); setCmdQuery('')
             }}
             onClose={() => { setShowCmd(false); setCmdQuery('') }}
-            onToggleCopilot={toggleCopilot}
           />
         )}
         <ToastContainer toasts={toasts} />
@@ -381,35 +320,9 @@ export default function App() {
               color: 'var(--text)', overflow: 'hidden',
               textOverflow: 'ellipsis', whiteSpace: 'nowrap'
             }}>
-              {copilotOpen ? 'copilot' : active}
+              {active}
             </span>
           </div>
-
-          <button
-            onClick={toggleCopilot}
-            title="Arif's Copilot (Ctrl+Shift+C)"
-            style={{
-              flexShrink: 0, width: '28px', height: '28px', borderRadius: '4px',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: copilotOpen ? 'rgba(110,64,201,0.4)' : 'rgba(255,255,255,0.06)',
-              border: copilotOpen ? '1px solid rgba(110,64,201,0.6)' : '1px solid transparent',
-              cursor: 'pointer', position: 'relative',
-            }}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-              stroke={copilotOpen ? '#b48eff' : 'white'} strokeWidth="2"
-              strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z" />
-            </svg>
-            {!copilotOpen && (
-              <span style={{
-                position: 'absolute', top: '3px', right: '3px',
-                width: '5px', height: '5px', borderRadius: '50%',
-                background: '#6E40C9',
-                animation: 'pulse-dot 2s infinite',
-              }} />
-            )}
-          </button>
 
           <button
             onClick={() => setShowCmd(true)}
@@ -436,8 +349,6 @@ export default function App() {
             onToggleTerm={() => { }}
             themeId={themeId}
             onThemeChange={handleThemeChange}
-            copilotOpen={copilotOpen}
-            onToggleCopilot={toggleCopilot}
           />
         </div>
       </div>
@@ -449,7 +360,6 @@ export default function App() {
           onClose={() => setDrawerOpen(false)}
           themeId={themeId}
           onThemeChange={handleThemeChange}
-          onToggleCopilot={toggleCopilot}
         />
       )}
 
@@ -458,22 +368,14 @@ export default function App() {
           query={cmdQuery}
           onQueryChange={setCmdQuery}
           onSelect={(id) => {
-            if (id === 'copilot') { toggleCopilot(); setShowCmd(false); setCmdQuery(''); return }
             navigate(id); setShowCmd(false); setCmdQuery('')
           }}
           onClose={() => { setShowCmd(false); setCmdQuery('') }}
-          onToggleCopilot={toggleCopilot}
         />
       )}
 
       <ToastContainer toasts={toasts} />
 
-      <style>{`
-        @keyframes pulse-dot {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50%       { opacity: 0.4; transform: scale(1.4); }
-        }
-      `}</style>
     </>
   )
 }

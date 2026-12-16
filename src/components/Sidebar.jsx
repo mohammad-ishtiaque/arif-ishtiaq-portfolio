@@ -10,7 +10,7 @@ const downloadResume = () => {
   document.body.removeChild(a)
 }
 
-export default function Sidebar({ activeFile, onFileClick, copilotOpen, onToggleCopilot }) {
+export default function Sidebar({ activeFile, onFileClick }) {
   const handleClick = (file) => {
     if (file.download) { downloadResume(); return }
     onFileClick(file.id)

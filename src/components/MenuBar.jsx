@@ -81,8 +81,6 @@ export default function MenuBar({
   onOpenCmd,
   onNavigate,
   onToggleSidebar,
-  onToggleCopilot,
-  copilotOpen,
   activeFile,
   openTabs,
   onCloseTab,
@@ -157,7 +155,6 @@ export default function MenuBar({
           <Sep />
           <Item label="Toggle Sidebar" shortcut="Ctrl+B" onClick={() => act(onToggleSidebar)} />
           <Item label="Toggle Terminal" shortcut="Ctrl+`" onClick={() => act(onToggleTerm)} />
-          <Item label="✨ Arif's Copilot" shortcut="Ctrl+Shift+C" onClick={() => act(onToggleCopilot)} highlight />
           <Sep />
           <Item label="Enter Full Screen" shortcut="F11" onClick={() => act(() => {
             !document.fullscreenElement
@@ -222,7 +219,6 @@ export default function MenuBar({
             ['Ctrl+P', 'Go to file'],
             ['Ctrl+B', 'Toggle sidebar'],
             ['Ctrl+`', 'Toggle terminal'],
-            ['Ctrl+Shift+C', 'Toggle Copilot ✨'],
             ['Esc', 'Close overlay'],
           ].map(([k, d]) => (
             <div key={k} className="flex items-center gap-3 px-4 py-1">
@@ -239,13 +235,6 @@ export default function MenuBar({
           <Item label="About"
             onClick={() => act(() => alert('Arif Ishtiaq Portfolio v3.0\nBuilt with React + Vite + Tailwind 💜'))} />
         </MenuDropdown>
-      </div>
-
-      {/* ── Copilot — after Help, no dropdown, directly opens chat ── */}
-      <div>
-        <button className={menuBtn} onClick={onToggleCopilot} title="Toggle Arif's Copilot (Ctrl+Shift+C)">
-          Copilot
-        </button>
       </div>
     </div>
   )

@@ -1,6 +1,6 @@
 # Arif Ishtiaq — Developer Portfolio
 
-A VS Code-themed developer portfolio built with React, Vite, and Tailwind CSS v3. Features a built-in AI assistant powered by OpenAI, a serverless API proxy, an interactive terminal, and a contact form.
+A VS Code-themed developer portfolio built with React, Vite, and Tailwind CSS v3. Features an interactive terminal and a contact form.
 
 
 ---
@@ -9,15 +9,13 @@ A VS Code-themed developer portfolio built with React, Vite, and Tailwind CSS v3
 
 ```
 portfolio/
-├── api/
-│   └── chat.js                  # Serverless proxy for OpenAI API (keeps key server-side)
 ├── public/
 │   └── Arif_Ishtiaq_Resume.pdf # Resume (served as static asset)
 ├── src/
 │   ├── components/
 │   │   ├── TitleBar.jsx          # MacOS chrome
 │   │   ├── MenuBar.jsx           # File / Edit / View menu
-│   │   ├── ActivityBar.jsx       # Left icon bar with Copilot toggle
+│   │   ├── ActivityBar.jsx       # Left icon bar
 │   │   ├── Sidebar.jsx           # File explorer panel
 │   │   ├── TabBar.jsx            # Open file tabs
 │   │   ├── Breadcrumb.jsx        # Path display
@@ -46,7 +44,6 @@ portfolio/
 │   ├── App.jsx                   # Main layout and routing
 │   ├── main.jsx                  # React entry point
 │   └── index.css                 # Tailwind directives and custom CSS
-├── .env                          # Environment variables (not committed)
 ├── index.html
 ├── package.json
 ├── tailwind.config.js
@@ -71,35 +68,6 @@ npm run build
 # Preview production build
 npm run preview
 ```
-
-<!-- ---
-
-## Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-OPENAI_API_KEY=sk-proj-your-key-here
-```
-
-The OpenAI key is used server-side only via the `/api/chat` serverless function. It is never exposed to the browser.
-
-For deployment on Vercel, add `OPENAI_API_KEY` under Project Settings > Environment Variables, then redeploy.
-
----
-
-## AI Assistant (Copilot)
-
-The portfolio includes a built-in AI chat panel that answers questions about Arif's projects, experience, skills, and background.
-
-- Powered by `gpt-4o-mini` via a serverless Vercel function at `/api/chat`
-- Free message limit enforced via `localStorage` (per browser, per device)
-- After the free limit, a retro dino game modal appears — score 50 points to unlock bonus messages, or support via Buy Me a Coffee
-- Chat logs are silently sent to email via Formspree after each response (no login required from the visitor)
-- Draggable left edge to resize the panel (260px to 520px)
-- Fully scroll-isolated — the main page does not scroll when using the chat
-
---- -->
 
 ## Terminal Commands
 
@@ -140,10 +108,8 @@ npm i -g vercel
 vercel
 ```
 
-<!-- Add `OPENAI_API_KEY` to Vercel environment variables after deploying. The `/api/chat.js` file is automatically detected as a serverless function by Vercel. -->
-
 ---
 
 ## Tech Stack
 
-React, Vite, Tailwind CSS v3, OpenAI API (gpt-4o-mini), Vercel Serverless Functions, Formspree
+React, Vite, Tailwind CSS v3, Formspree

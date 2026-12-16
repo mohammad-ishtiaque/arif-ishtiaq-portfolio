@@ -10,8 +10,7 @@ export default function AboutPage() {
     ['🎋', 'Turning ideas into powerful frontend experiences'],
     ['🤖', 'Deep interest in NLP, LLMs & ML pipelines'],
     ['🌱', 'Currently exploring RAG, MLOps & Vector Databases'],
-    ['💬', 'Talk to me about Python, APIs, Data Science'],
-    ['⚡', 'Making data stories non-data people actually get'],
+    ['💬', 'Ask me about Python, APIs, and AI agents'],
     ['✨', 'Always learning, always shipping'],
   ]
 
@@ -29,15 +28,14 @@ export default function AboutPage() {
         <p className="text-[13px] text-vscode-dim leading-[1.9]">
           Hi! I'm{' '}
           <strong className="text-vscode-blue font-medium">Arif Ishtiaq</strong>
-          , a Full-Stack Developer living at the crossroads of{' '}
-          <strong className="text-vscode-blue font-medium">Full stack Development</strong>,{' '}
-          <strong className="text-vscode-blue font-medium">AI/ML</strong>, and{' '}
-          <strong className="text-vscode-blue font-medium">data science</strong>.
-          I love building systems that are not just functional but genuinely{' '}
-          <strong className="text-vscode-blue font-medium">intelligent and scalable</strong>.
-          Currently a{' '}
-          <strong className="text-vscode-blue font-medium">Full-Stack AI Engineer at WEBLAUD LLC</strong>, a US-based company,
-          where I work remotely on AI integrations and backend systems.
+          , a{' '}
+          <strong className="text-vscode-blue font-medium">Full-Stack AI Engineer at WEBLAUD LLC</strong>
+          , a US-based company where I work remotely on AI integrations and backend systems.
+          Before that, I was a{' '}
+          <strong className="text-vscode-blue font-medium">Senior Executive (Backend) at Sparktech IT Ltd.</strong>
+          {' '}in Dhaka. I am also doing my MSc in Computer Science and Engineering at
+          Jahangirnagar University, with a focus on{' '}
+          <strong className="text-vscode-blue font-medium">NLP and deep learning</strong>.
         </p>
       </div>
 
@@ -70,11 +68,8 @@ export default function AboutPage() {
               <div className="flex items-start justify-between gap-4 mb-1">
                 <div>
                   <span className="text-[15px] font-semibold text-vscode-bright block">
-                    {edu.icon} {edu.institution}
+                    {edu.icon} {edu.university}
                   </span>
-                  {edu.university && (
-                    <span className="text-[11px] text-vscode-dim">{edu.university}</span>
-                  )}
                 </div>
                 <span className="text-[10px] text-vscode-dim whitespace-nowrap mt-0.5">{edu.period}</span>
               </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { FILES } from '../data'
+import { FILES, ME } from '../data'
 import { FILE_ICONS } from '../icons'
 import { THEMES } from '../hooks/useTheme'
 
@@ -22,25 +22,13 @@ const LIIcon = () => (
     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
   </svg>
 )
-const MedIcon = () => (
-  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-    <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
-  </svg>
-)
-const TabIcon = () => (
-  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-    <path d="M11.654 0v2.924H9.12V0h2.534zm-5.41 1.21v2.13H4.118V1.21H6.244zm10.91 0v2.13h-2.127V1.21h2.127zm-5.5 3.584v3.327H8.73V4.794h2.924zm-5.5 1.332v2.522H4.03V6.126h2.124zm11 0v2.522h-2.127V6.126h2.127zM.63 6.244v2.13H0v-2.13h.63zm22.74 0v2.13H24v-2.13h-.63zM11.654 9.12v2.924H9.12V9.12h2.534zm-11.024.454v2.13H0v-2.13h.63zm22.74 0v2.13H24v-2.13h-.63zM6.244 10.452v2.522H4.118v-2.522H6.244zm11 0v2.522h-2.127v-2.522h2.127zM11.654 13.956v2.924H9.12v-2.924h2.534zm-11.024.454v2.13H0v-2.13h.63zm22.74 0v2.13H24v-2.13h-.63zM6.244 15.288v2.52H4.118v-2.52H6.244zm11 0v2.52h-2.127v-2.52h2.127zM11.654 18.752v3.324H9.12v-3.324h2.534zm-5.41 1.33v2.13H4.118v-2.13H6.244zm10.91 0v2.13h-2.127v-2.13h2.127zM11.654 21.076V24H9.12v-2.924h2.534z" />
-  </svg>
-)
 
 const LINKS = [
-  { icon: <GHIcon />, label: 'GitHub', href: 'https://github.com/aahanabobade', color: '#e6edf3' },
-  { icon: <LIIcon />, label: 'LinkedIn', href: 'https://www.linkedin.com/in/aahana-bobade', color: '#0a66c2' },
-  { icon: <MedIcon />, label: 'Medium', href: 'https://medium.com/@aahanabobade', color: '#d0d0d0' },
-  { icon: <TabIcon />, label: 'Tableau', href: 'https://public.tableau.com/app/profile/aahana.bobade/vizzes', color: '#e97627' },
+  { icon: <GHIcon />, label: 'GitHub', href: ME.links.github, color: '#e6edf3' },
+  { icon: <LIIcon />, label: 'LinkedIn', href: ME.links.linkedin, color: '#0a66c2' },
 ]
 
-export default function MobileSidebar({ activeFile, onNavigate, onClose, themeId, onThemeChange, onToggleCopilot }) {
+export default function MobileSidebar({ activeFile, onNavigate, onClose, themeId, onThemeChange }) {
   const [view, setView] = useState('explorer') // 'explorer' | 'settings'
 
   useEffect(() => {
@@ -52,11 +40,6 @@ export default function MobileSidebar({ activeFile, onNavigate, onClose, themeId
   const handleFileClick = (file) => {
     if (file.download) { downloadResume(); onClose(); return }
     onNavigate(file.id)
-    onClose()
-  }
-
-  const handleCopilot = () => {
-    onToggleCopilot?.()
     onClose()
   }
 
@@ -152,68 +135,12 @@ export default function MobileSidebar({ activeFile, onNavigate, onClose, themeId
                   )
                 })}
               </div>
-
-              {/* ✨ Copilot button — below file list, subtle purple tint */}
-              <div className="px-4 pb-4">
-                <button
-                  onClick={handleCopilot}
-                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs rounded-md transition-all"
-                  style={{
-                    color: 'var(--dim)',
-                    background: 'rgba(110,64,201,0.07)',
-                    border: '1px solid rgba(110,64,201,0.2)',
-                    textAlign: 'left',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.background = 'rgba(110,64,201,0.14)'
-                    e.currentTarget.style.borderColor = 'rgba(110,64,201,0.4)'
-                    e.currentTarget.style.color = '#b48eff'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.background = 'rgba(110,64,201,0.07)'
-                    e.currentTarget.style.borderColor = 'rgba(110,64,201,0.2)'
-                    e.currentTarget.style.color = 'var(--dim)'
-                  }}
-                >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-                    stroke="#9370db" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z" />
-                  </svg>
-                  <span className="flex-1">Ask Aahana's Copilot</span>
-                  <span className="text-[10px]" style={{ color: 'var(--dim)' }}>AI</span>
-                </button>
-              </div>
             </>
           )}
 
           {/* ── SETTINGS ── */}
           {view === 'settings' && (
             <div className="py-2">
-
-              {/* ✨ Copilot at top of settings */}
-              <div className="px-4 pt-3 pb-2">
-                <button
-                  onClick={handleCopilot}
-                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-[13px] rounded-md transition-all"
-                  style={{
-                    color: '#b48eff',
-                    background: 'rgba(110,64,201,0.1)',
-                    border: '1px solid rgba(110,64,201,0.25)',
-                    textAlign: 'left',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(110,64,201,0.18)' }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(110,64,201,0.1)' }}
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="#b48eff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z" />
-                  </svg>
-                  <span className="flex-1 font-medium">Open Aahana's Copilot</span>
-                  <span className="text-[10px]" style={{ color: 'rgba(180,142,255,0.55)' }}>AI ✨</span>
-                </button>
-              </div>
-
-              <Divider />
 
               {/* Color Theme */}
               <SectionLabel>🎨 Color Theme</SectionLabel>

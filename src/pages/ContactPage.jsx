@@ -55,7 +55,7 @@ export default function ContactPage({ onToast }) {
 
   const contactLinks = [
     { icon: <MailIcon />, label: 'email', value: ME.email, href: `mailto:${ME.email}` },
-    { icon: <LinkedInIcon />, label: 'linkedin', value: 'linkedin.com/in/ishtiaque9833', href: ME.links.linkedin },
+    { icon: <LinkedInIcon />, label: 'linkedin', value: 'linkedin.com/in/mdarifiishtiaq', href: ME.links.linkedin },
     { icon: <GitHubIcon />, label: 'github', value: 'github.com/mohammad-ishtiaque', href: ME.links.github },
     { icon: <LeetCodeIcon />, label: 'leetcode', value: 'leetcode.com/u/ishtiaque-9', href: ME.links.leetcode },
    ]
@@ -107,7 +107,7 @@ export default function ContactPage({ onToast }) {
       <h2 className="font-display text-[35px] font-extrabold text-vscode-bright tracking-tight mb-1">
         Contact
       </h2>
-      <p className="text-vscode-dim text-[14px] mb-8">// open to work, collabs &amp; good conversations</p>
+      <p className="text-vscode-dim text-[14px] mb-8">// open to new opportunities, collabs &amp; good conversations</p>
 
       <div className="grid grid-cols-2 gap-7">
 

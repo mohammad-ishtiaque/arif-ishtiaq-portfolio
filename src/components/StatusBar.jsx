@@ -2,7 +2,7 @@ import { FILES } from '../data'
 import { useClock } from '../hooks/useClock'
 import ThemePicker from './ThemePicker'
 
-export default function StatusBar({ activeFile, onToggleTerm, themeId, onThemeChange, copilotOpen, onToggleCopilot }) {
+export default function StatusBar({ activeFile, onToggleTerm, themeId, onThemeChange }) {
   const clock = useClock()
   const file  = FILES.find(f => f.id === activeFile)
 
@@ -24,11 +24,6 @@ export default function StatusBar({ activeFile, onToggleTerm, themeId, onThemeCh
 
       {/* ── Right side ── */}
       <div className="ml-auto flex items-center gap-0.5 sm:gap-2 flex-shrink-0">
-
-        {/* Copilot — same style as every other item, no special highlight */}
-        {/* <StatusItem onClick={onToggleCopilot} className="flex-shrink-0">
-          Copilot
-        </StatusItem> */}
 
         {file && (
           <StatusItem className="hidden sm:flex">{file.lang}</StatusItem>

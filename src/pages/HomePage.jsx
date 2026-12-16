@@ -47,8 +47,6 @@ const YouTubeIcon = () => (
 export default function HomePage({ onNavigate }) {
   const typed = useTypewriter(TYPEWRITER_LINES)
 
-  const jobTitle = 'Full-Stack Developer'
-
   const socials = [
     { icon: <GitHubIcon />, label: 'GitHub', href: ME.links.github, color: '#e6edf3' },
     { icon: <LinkedInIcon />, label: 'LinkedIn', href: ME.links.linkedin, color: '#0a66c2' },
@@ -99,9 +97,9 @@ export default function HomePage({ onNavigate }) {
         {/* Role badges */}
         <div className="flex flex-wrap gap-2 mb-4 opacity-0 animate-su-3">
           {[
-            ['#4ec9b0', 'Full-Stack Developer'],
-            ['#c586c0', 'AI / ML Dev'],
-            ['#4fc1ff', 'Data Scientist'],
+            ['#4ec9b0', 'Full-Stack AI Engineer'],
+            ['#c586c0', 'AI / ML'],
+            ['#4fc1ff', 'Backend Systems'],
           ].map(([color, label]) => (
             <div key={label}
               className="inline-flex items-center gap-1.5 px-3 py-1 text-xs
@@ -125,12 +123,11 @@ export default function HomePage({ onNavigate }) {
 
         {/* Bio */}
         <p className="text-[14px] text-vscode-dim leading-[1.9] max-w-[520px] mb-7 opacity-0 animate-su-4">
-          I live at the crossroads of{' '}
-          <strong className="text-vscode-blue font-medium">Full-Stack Developer</strong>,{' '}
-          <strong className="text-vscode-blue font-medium">AI/ML</strong>, and{' '}
-          <strong className="text-vscode-blue font-medium">data science</strong>.
-          I build systems that are genuinely{' '}
-          <strong className="text-vscode-blue font-medium">intelligent and scalable</strong>.
+          I build{' '}
+          <strong className="text-vscode-blue font-medium">backend systems</strong>,{' '}
+          <strong className="text-vscode-blue font-medium">AI agents</strong>, and the{' '}
+          <strong className="text-vscode-blue font-medium">web apps</strong>{' '}
+          around them.
         </p>
 
         {/* CTAs */}

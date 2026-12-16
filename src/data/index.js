@@ -1,12 +1,9 @@
 export const ME = {
   name: "Arif Ishtiaq",
-  role: "Backend & Full-Stack Developer",
+  role: "Full-Stack AI Engineer",
   location: "Dhaka, Bangladesh",
   email: "kazimdarifishtiaque@gmail.com",
-  phone: "+8801864154939",
-  dob: "4th February 2000",
-  bio: "I live at the crossroads of frontend engineering, AI/ML, and data science. I build systems that aren't just functional but genuinely intelligent and scalable. I make data stories that non-data people actually get.",
-  bio2: "Hi, Ishtiaq on this side! I am an aspiring computer engineer and curious to learn new things about life every day! Perfection is something I always aim for. Being big on integrity and authenticity is something I always believe in. I enjoy football (Barcelona, Oviously Messi ... GOAT ). Growing up, I have always loved spending quality time making food in my cherished kitchen. Glad to see you, cheers! ",
+  bio2: "Hi, Ishtiaq on this side! I am a Full-Stack AI Engineer based in Dhaka, and I build backend systems and AI agents. I enjoy football, and I am a Barcelona fan (obviously, Messi is the GOAT). I also love spending time cooking in my kitchen. Glad to see you, cheers!",
   links: {
     github: "https://github.com/mohammad-ishtiaque",
     linkedin: "https://www.linkedin.com/in/mdarifiishtiaq",
@@ -16,10 +13,10 @@ export const ME = {
 
 export const TYPEWRITER_LINES = [
   "Building intelligent backend systems 🚀",
-  "Turning data into decisions 🧠",
+  "Shipping AI agents and voice assistants 🧠",
   "Exploring LLMs & RAG pipelines 🤖",
   "Always learning, always shipping ✨",
-  "Passionate about AI & Data Science 💜",
+  "Passionate about AI & NLP 💜",
 ];
 
 export const FILES = [
@@ -38,7 +35,7 @@ export const EDUCATION = [
   {
     id: 1,
     university: "Jahangirnagar University",
-    degree: "MAster of Science in Computer Science & Engineering",
+    degree: "Master of Science in Computer Science & Engineering",
     major: "Majors: Natural Language Processing & Deep Learning (NLP/ML)",
     // gpa: "CGPA: 3.91",
     period: "2026 – 2027",
@@ -297,10 +294,10 @@ export const EXPERIENCE = [
   {
     date: "Mar 2025 - Oct 2026", current: false,
     role: "Senior Executive (Backend)",
-    company: "Sparktech It Ltd.",
+    company: "Sparktech IT Ltd.",
     location: "Dhaka",
-    desc: "In this joureny I have been Built intelligent backend systems and AI integrations with scalable design based on UI/UX for an EdTech platform. ML-powered personalization, RAG pipelines, and scalable APIs serving thousands of learners daily.",
-    tags: ["Node Js", "Javascript", "Express Js", "MongoDB", " Typescript", "Python", "Fastapi", "React Js", "Next Js", "Tailwind css", "SQL", "Web Applications", "FastAPI", "Python", "Django", "PostgreSQL", "Docker", "AWS", "GenAI", "React"],
+    desc: "I built and deployed backend services in Node.js, Express, and FastAPI for multi-tenant client systems. I designed database schemas, authentication, and role-based access, built chat, search, and workflow automation features, and maintained production infrastructure on AWS.",
+    tags: ["Node.js", "Express.js", "FastAPI", "Python", "JavaScript", "TypeScript", "PostgreSQL", "MongoDB", "Redis", "AWS", "Docker", "Django", "React.js", "Next.js", "Tailwind CSS", "GenAI"],
   },
   // {
   //   date: "Jan 2023 - Feb 2024", current: false,

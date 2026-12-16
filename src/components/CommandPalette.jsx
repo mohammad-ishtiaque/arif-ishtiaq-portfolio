@@ -2,29 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { FILES } from '../data'
 import { FILE_ICONS } from '../icons'
 
-// ── Copilot icon (inline SVG) ────────────────────────────────────────────────
-function CopilotSVG() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-         stroke="#9370db" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z"/>
-    </svg>
-  )
-}
-
 // ── Static commands (non-file actions) ───────────────────────────────────────
-const COMMANDS = [
-  {
-    id:       'copilot',
-    name:     "Open Arif's Copilot",
-    hint:     'Ctrl+Shift+C',
-    isAction: true,
-    icon:     <CopilotSVG />,
-    color:    '#b48eff',
-  },
-]
+const COMMANDS = []
 
-export default function CommandPalette({ query, onQueryChange, onSelect, onClose, onToggleCopilot }) {
+export default function CommandPalette({ query, onQueryChange, onSelect, onClose }) {
   const inputRef = useRef()
   const [focused, setFocused] = useState(0)
 
@@ -63,8 +44,7 @@ export default function CommandPalette({ query, onQueryChange, onSelect, onClose
 
   const handleSelect = (item) => {
     if (item.isAction) {
-      onToggleCopilot?.()
-      onClose()
+      onSelect(item.id)
     } else {
       onSelect(item.id)
     }
@@ -99,7 +79,7 @@ export default function CommandPalette({ query, onQueryChange, onSelect, onClose
         {/* Results */}
         <div className="max-h-[320px] overflow-y-auto thin-scroll">
 
-          {/* ── Action commands (Copilot etc.) ── */}
+          {/* ── Action commands (none yet) ── */}
           {filteredCmds.length > 0 && (
             <>
               <div className="px-3.5 py-1 text-[10px] tracking-widest uppercase"
@@ -178,7 +158,7 @@ export default function CommandPalette({ query, onQueryChange, onSelect, onClose
             ↑↓ navigate &nbsp;·&nbsp; ↵ open &nbsp;·&nbsp; Esc close
           </span>
           <span className="ml-auto text-[10px]" style={{ color: 'var(--dim)' }}>
-            Tip: type "copilot" to open AI chat 
+            Tip: type a file name
           </span>
         </div>
       </div>
