@@ -28,7 +28,7 @@ export default function ExperiencePage() {
             </div>
 
             {/* Company */}
-            <div className="text-[14px] text-vscode-blue mb-2.5">@ {exp.company}</div>
+            <div className="text-[14px] text-vscode-blue mb-2.5">@ {exp.company} · {exp.location}</div>
 
             {/* Description */}
             <p className="text-[14px] text-vscode-dim leading-[1.8] mb-3">{exp.desc}</p>

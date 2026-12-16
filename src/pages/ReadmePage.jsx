@@ -57,7 +57,7 @@ export default function ReadmePage() {
 
       <ul className="pl-6 mb-3 space-y-1">
         {[
-          ['🔭', 'Building', 'scalable backend system with proper AI integrations', 'at Sparktech'],
+          ['🔭', 'Building', 'scalable backend system with proper AI integrations', 'at WEBLAUD LLC'],
           ['🤖', 'Typescript', 'Node js Express js', 'NLP, LLMs, RAG pipelines, Vector DBs', '', ''],
           ['⚡', 'Making', 'data stories non-data people get', ''],
           ['✨', 'Always learning, always shipping', '', ''],

@@ -33,12 +33,14 @@ export default function ProjectsPage() {
                 {p.type}
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
-                <a href={p.link} target="_blank" rel="noreferrer"
-                  className="text-[11px] text-vscode-dim no-underline whitespace-nowrap px-2 py-0.5
-                            border border-vscode-border rounded-sm
-                            hover:text-vscode-text hover:border-white/28 transition-colors">
-                  GitHub ↗
-                </a>
+                {p.link && (
+                  <a href={p.link} target="_blank" rel="noreferrer"
+                    className="text-[11px] text-vscode-dim no-underline whitespace-nowrap px-2 py-0.5
+                              border border-vscode-border rounded-sm
+                              hover:text-vscode-text hover:border-white/28 transition-colors">
+                    GitHub ↗
+                  </a>
+                )}
                 {p.demo && (
                   <a href={p.demo} target="_blank" rel="noreferrer"
                     className="text-[11px] no-underline whitespace-nowrap px-2 py-0.5 border rounded-sm transition-colors"

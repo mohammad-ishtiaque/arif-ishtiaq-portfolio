@@ -9,7 +9,7 @@ export const ME = {
   bio2: "Hi, Ishtiaq on this side! I am an aspiring computer engineer and curious to learn new things about life every day! Perfection is something I always aim for. Being big on integrity and authenticity is something I always believe in. I enjoy football (Barcelona, Oviously Messi ... GOAT ). Growing up, I have always loved spending quality time making food in my cherished kitchen. Glad to see you, cheers! ",
   links: {
     github: "https://github.com/mohammad-ishtiaque",
-    linkedin: "https://www.linkedin.com/in/ishtiaque9833",
+    linkedin: "https://www.linkedin.com/in/mdarifiishtiaq",
     leetcode: "https://leetcode.com/u/ishtiaque-9",
   },
 };
@@ -67,6 +67,22 @@ export const EDUCATION = [
 ];
 
 export const PROJECTS = [
+  {
+    id: 10, icon: "🤖", accent: "#4ec9b0",
+    type: "AI Agents · SaaS · Automation",
+    name: "LaudeAI - AI Employees for Bangladeshi Businesses",
+    desc: "A platform that gives small businesses AI employees for customer support, sales, social media, ads, and bookkeeping. They reply in Bangla, Banglish, or English, take orders over chat, and ask the owner for approval on Telegram before any money decision.",
+    tags: ["AI Agents", "Messenger", "WhatsApp", "Telegram", "Meta Ads"],
+    demo: "https://laudeai.weblaud.com/",
+  },
+  {
+    id: 9, icon: "🦷", accent: "#4fc1ff",
+    type: "Voice AI · SaaS · AI Receptionist",
+    name: "LaudLine - AI Voice Receptionist for Dental Practices",
+    desc: "An AI voice agent that answers missed and after-hours calls for dental practices and books appointments. It handles emergency triage, qualifies leads, and gives the practice a transcript and summary of every call.",
+    tags: ["Voice AI", "Cliniko", "Google Calendar", "WhatsApp"],
+    demo: "https://laudline.weblaud.com/",
+  },
   {
     id: 1, icon: "👨🏼‍💼", accent: "#e2b064",
     type: "Mobile · Management · Backend · Dashboard",
@@ -271,7 +287,15 @@ export const PILLS = [
 
 export const EXPERIENCE = [
   {
-    date: "Mar 2025 - Oct 2026", current: true,
+    date: "Nov 2026 - Present", current: true,
+    role: "Full-Stack AI Engineer",
+    company: "WEBLAUD LLC",
+    location: "United States (Remote)",
+    desc: "I work remotely on AI products and backend systems. I reduced the search response time of an app that depends on five government APIs from 20 seconds to about 5 seconds, and its map pin loading from 9.5 seconds to 0.5 seconds. I did this by moving slow lookups out of the critical path, batching API calls, and running independent requests in parallel.",
+    tags: ["AI/ML", "Knowledge Engineering", "API Performance", "Backend"],
+  },
+  {
+    date: "Mar 2025 - Oct 2026", current: false,
     role: "Senior Executive (Backend)",
     company: "Sparktech It Ltd.",
     location: "Dhaka",

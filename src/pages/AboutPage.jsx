@@ -36,8 +36,8 @@ export default function AboutPage() {
           I love building systems that are not just functional but genuinely{' '}
           <strong className="text-vscode-blue font-medium">intelligent and scalable</strong>.
           Currently a{' '}
-          <strong className="text-vscode-blue font-medium">Full-Stack Developer at Sparktech</strong>,
-          building AI integrations and backend systems that power learning experiences for thousands of users daily.
+          <strong className="text-vscode-blue font-medium">Full-Stack AI Engineer at WEBLAUD LLC</strong>, a US-based company,
+          where I work remotely on AI integrations and backend systems.
         </p>
       </div>
 
